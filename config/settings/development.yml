@@ -1,0 +1,61 @@
+api_host: https://slackapi-team1.onrender.com
+api:
+  refresh: '/refreshRuby'
+  m_workspace:
+    create: '/m_users'
+  signin:
+    create: '/signin'
+    destroy: '/logout'
+    check_user: '/check_user'
+  home: 
+    get: '/home'
+  changepassword:
+    update: '/change_password'
+  m_user:
+    create: '/m_users'
+  t_direct_message:
+    create: '/directmsg'
+    delete: '/directmsg'
+  t_direct_star_msg:
+    create: '/star'
+    delete: '/unstar'
+  t_direct_thread:
+    create: '/directthreadmsg'
+    delete: '/directthreadmsg'
+  t_direct_star_thread:
+    create: '/starthread'
+    delete: '/unstarthread'
+  m_channel:
+    show: "m_channels/channelshow"
+    create: 'm_channels/channelcreate' 
+    edit: 'm_channels/channeledit'
+    update: 'm_channels/channelupdate'
+    destroy: "/delete_channel"
+    retrieve_group_message: '/retrieveGroupMessage'  
+    join: "/channelUserJoin"
+  channel_user:
+    create: '/channelusers'
+    destroy: '/channeluser/destroy'
+  t_user_channel:
+    create: '/channeluser/create' 
+  t_group_message:
+    create: '/groupmsg' 
+    destroy: '/delete_groupmsg'
+  t_group_star_message:
+    create: "/groupstarmsg"
+    unstar: "/groupunstar"
+  t_group_thread_message:
+    show: "/t_group_message"
+    send: "/groupthreadmsg"
+  t_group_thread_delete:
+    destroy: "/delete_groupthread"
+  t_group_thread_star_message:
+    create: "/groupstarthread"
+    unstar: "/groupunstarthread"
+  member_invitation:
+    invitation_confirm: '/invitationconfirm'
+    invite: '/member_invitation'
+  user_manage: 
+    usermanage: '/usermanage'
+    edit: '/edit'
+    update: '/update'

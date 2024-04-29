@@ -1,0 +1,33 @@
+<% provide(:title, 'Create Workspace') %>
+
+<h1>Member Confirmation</h1>
+
+<div class="container para">
+  <div class="col-md-6 col-md-offset-3">
+  <%= form_with url: confirminvitation_url do |f| %>
+      <%= render 'shared/error_messages', object: @member_invite['error'] %>
+      <%= f.label :workspace_name, "Workspace Name" %>
+      <%= f.text_field :remember_digest,value: @member_invite['workspace_name'],class: 'form-control', :readonly => true %>
+
+      <%= f.label :channel_name, "Channel Name" %>
+      <%= f.text_field :profile_image, value: @member_invite['channel_name'],class: 'form-control', :readonly => true %>
+
+      <%= f.label :name %>
+      <%= f.text_field :name, class: 'form-control' %>
+
+      <%= f.label :email %>
+      <%= f.text_field :email,value: @member_invite['email'],class: 'form-control', :readonly => true %>
+
+      <%= f.label :password %>
+      <%= f.password_field :password, class: 'form-control' %>
+
+      <%= f.label :password_confirmation %>
+      <%= f.password_field :password_confirmation, class: 'form-control' %>
+
+      <%= f.hidden_field :admin, value: '0', class: 'form-control' %>
+      
+      <%= f.submit "Create my account", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>
+

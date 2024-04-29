@@ -1,0 +1,22 @@
+
+    <%= stylesheet_link_tag "static_pages" %>
+    <%= stylesheet_link_tag "application", media: 'all', "data-turbo-track": "reload" %>
+
+<%= link_to "Invite", "https://your-flutter-app.com/confirm-invitation?email=#{@i_user.email}&workspaceid=#{@i_workspace.id}&channelid=#{@i_channel.id}" %>
+
+
+
+ user_name:            'aungmyintmo.kzy@gmail.com',
+    password:             'losvotoisnhjxigf',
+
+
+//////////////////////////
+# <h1>Slack App</h1>
+
+# <p>Hi <%= @i_user.email %>,</p>
+
+# <p>
+# Welcome to the Slack App! Click on the link below to confirm your account:
+# </p>
+
+# <%= link_to "Invitate", confirminvitation_url(email: @i_user.email, workspaceid: @i_workspace.id, channelid: @i_channel.id) %>
