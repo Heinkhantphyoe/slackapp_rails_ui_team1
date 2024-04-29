@@ -9,7 +9,8 @@
     <% @count = 0 %>
     <% @mentionlists["t_group_messages"].each do |t_group_message| %>
 
-    <h4 class="style2"><%= t_group_message["channel_name"] %></h4>
+    <h4 class="style2" style="color: blue;font-size: 22px; text-shadow:2px 2px #b3d1ff;
+    "><%= t_group_message["channel_name"] %></h4>
 
     <p class="style21"><%= @count += 1 %></p>
 
@@ -37,7 +38,8 @@
     <% @count = 0 %>
     <% @mentionlists["t_group_threads"].each do |t_group_thread| %>
 
-    <h4 class="style2"><%= t_group_thread["channel_name"]%></h4>
+    <h4 class="style2" style="color: blue;font-size: 22px; text-shadow:2px 2px #b3d1ff;
+    "><%= t_group_thread["channel_name"]%></h4>
 
     <p class="style21"><%= @count += 1 %></p>
 
