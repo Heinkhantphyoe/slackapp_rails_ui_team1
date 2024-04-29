@@ -207,7 +207,13 @@ a, a:hover{
   display: block;
 }
 
-#sidebar ul li a:hover{
+// #sidebar ul li a:hover{
+//   color: white;
+//   background: #111111;
+// }
+
+
+#sidebar ul li.hover:hover, #sidebar ul li .hover:hover{
   color: white;
   background: #111111;
 }
@@ -325,6 +331,8 @@ a, a:hover{
     overflow: hidden;
     background-color: blue;
   }
+
+
 
   ul.s_countnumber li {
     float: left;

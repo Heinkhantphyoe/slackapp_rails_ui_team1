@@ -13,35 +13,35 @@
 				<ul class="list-unstyled components" >
 					<ul class="countnumber">
 					<div id = "allcount">
-						<li class="countnumberone">
+						<li class="countnumberone hover">
 							<%= link_to "全未読", "/allunread", class: 'fa fa-align-justify' %>
 						</li>
 						<% if @home["all_unread_count"] > 0 %> 
-						<li class="countnumbertwo">
+						<li class="countnumbertwo hover">
 							<%=  @home["all_unread_count"] %>
 						</li>
 						<% end %>
 					</div>
 					</ul>
-					<li class="form-inline my-0 my-lg-0">
+					<li class="form-inline my-0 my-lg-0 hover">
 						<%= link_to "スレッド" , "/thread", class: 'fa fa-comments' %>
 					</li>
-					<li class="form-inline my-0 my-lg-0">
+					<li class="form-inline my-0 my-lg-0 hover">
 						<%= link_to "スター" , "/starlists",class: 'fa fa-star' %>
 					</li>
-					<li class="form-inline my-0 my-lg-0">
+					<li class="form-inline my-0 my-lg-0 hover">
 						<%= link_to "アクティピテイ" , "/mentionlists", class: 'fas fa-at'%>
 					</li>
 					<% if @home["m_user"]["admin"] == true %>
-					<li class="form-inline my-0 my-lg-0">
+					<li class="form-inline my-0 my-lg-0 hover">
 						<%= link_to "ユーザ管理" , usermanage_url, class: 'fa fa-edit'%>
 					</li>
 					<% end %>
-					<li class="form-inline my-0 my-lg-0">
+					<li class="form-inline my-0 my-lg-0 hover">
 						<%= link_to "メンバーを招待する" , memberinvite_url, class: 'fa fa-plus-circle'%>
 					</li>
 					<li>
-						<%= link_to "チャンネル" , "/channelcreate",class: 'fa fa-plus-circle' %>
+						<%= link_to "チャンネル" , "/channelcreate",class: 'fa fa-plus-circle hover' %>
 						<div id="channellists">
 						<% @home["m_channels"].each do |m_channel| %>
 							<% if session[:s_channel_id] !=  m_channel["id"].to_s%>
@@ -86,10 +86,10 @@
 						</div>
 					</li>
 					<li>
-						<a href="#" class="channel">ダイレクトメッセージ</a>							
+						<a href="#" class="channel hover">ダイレクトメッセージ</a>							
 							<div id="userlists">
 								<ul class="countnumber">
-									<li class="countnumberone">
+									<li class="countnumberone hover">
 										<%= link_to @home["m_user"]["name"]+"(自分)", "#", class: 'glyphicon glyphicon-user', style: 'word-spacing: -0.63em;color:#7AB900'%>
 									</li>
 								</ul>

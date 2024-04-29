@@ -58,7 +58,7 @@
                     <%= form_with url: "/channeluser/destroy", method: :post do |form| %>
                         <%= form.hidden_field :user_id,value: c_user["id"] %>
                         <%= form.hidden_field :channel_id, value: @channel_users["s_channel"]["id"] %>
-                        <%= form.submit "Remove", class: "btn btn-remove", style: "color: red; background-color: transparent; width: 100px; margin-left: 150px;" %>
+                        <%= form.submit "Remove", class: "btn btn-remove", style: "color: red; background-color: transparent; padding: 0; width: 100px; margin-left: 150px; margin-top: 11px;" %>
                     <% end %>
                   <% end %>
                 </div>

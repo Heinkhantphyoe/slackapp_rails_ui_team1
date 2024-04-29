@@ -1,7 +1,7 @@
 <% provide(:title, 'All Unread') %>
 <div id="main">
 
-<h1 style="color: red;">All Unread Lists</h1>
+<h1>All Unread Lists</h1>
 
 <div>
     <h2 class="style1">Direct Unread Messages</h2>
@@ -50,7 +50,7 @@
     
     <% if id.to_i == t_group_message["id"] %>
 
-    <h4 class="style2"><%= t_group_message["channel_name"]%></h4>
+    <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_message["channel_name"]%></h4>
 
     <p class="style21"><%= @count += 1 %></p>
 

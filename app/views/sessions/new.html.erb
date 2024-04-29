@@ -6,10 +6,10 @@
     <%= form_with url: signin_path do |f| %>
 
       <%= f.label :name, "Workspace Name" %>
-        <%= f.text_field :workspace_name, class: 'form-control' %>
+        <%= f.text_field :workspace_name, class: 'form-control', value: params[:workspace_name] %>
 
       <%= f.label :email %>
-      <%= f.text_field :email, class: 'form-control' %>
+      <%= f.text_field :email, class: 'form-control', value: params[:email] %>
 
       <%= f.label :password %>
       <%= f.password_field :password, class: 'form-control' %>
