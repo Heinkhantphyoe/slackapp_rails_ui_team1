@@ -435,14 +435,14 @@ a, a:hover{
 .style22 {
   font-size:1.2em;
   display: inline-block;
-  margin-left:5px;
+  width:300px;
   padding: 10px;
   
 }
 .style23 {
   font-size:1.2em;
   display: inline-block;
-  margin-left:100px;
+  width: 300px;
   padding: 10px;
   
 }
@@ -458,6 +458,13 @@ a, a:hover{
   padding: 10px;
   
 }
+
+
+
+.left-margin{
+  margin-left: 14px;
+}
+
 .style3{
   margin-left:320px;
 }

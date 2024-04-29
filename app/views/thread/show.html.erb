@@ -2,10 +2,11 @@
 <div id="main">
 <h1>Thread Lists</h1>
 <div>
-
+    <h2 style="margin-left:250px;margin-bottom:0px">Direct Thread List</h2>
     <% @allthread["t_direct_messages"].each do |t_direct_message| %>
 
-    <h2 class="style1"> <%= t_direct_message["name"] %> </h2>
+    <h4 class="style1" style="color: blue;font-size: 22px; text-shadow:2px 2px #b3d1ff;
+    "> <%= t_direct_message["name"] %> </h4>
 
     <p class="style21">1</p>
 
@@ -24,7 +25,8 @@
     <p class="style3"> -->  <%= t_direct_message["directmsg"]%></p>
 
         
-        <h2 class="style1">Reply</h2>
+        <h2 class="style1" style="color:blue;font-size: 22px; text-shadow:2px 2px #b3d1ff;
+        ">Reply</h2>
 
         <% @count = 0 %>
         <% @allthread["t_direct_threads"].each do |t_direct_thread| %>
@@ -48,16 +50,19 @@
             <p class="style3"> -->  <%= t_direct_thread["directthreadmsg"]%></p>
             <% end %>
         <% end %>
-        <hr>
+        <hr style="border-color: rgb(204, 202, 202);">
     <% end %>
 </div>
 
 
 <div>
 
+    <h2 style="margin-left: 250px">Group Thread Lists</h2>
+
     <% @allthread["t_group_messages"].each do |t_group_message| %>
 
-    <h2 class="style1"> <%= t_group_message["channel_name"] %> </h2>
+    <h4 class="style1" style="color: blue;font-size: 22px; text-shadow:2px 2px #b3d1ff;
+    "> <%= t_group_message["channel_name"] %> </h4>
 
     <p class="style21">1</p>
 
@@ -76,7 +81,8 @@
     <p class="style3"> -->  <%= t_group_message["groupmsg"]%></p>
 
         
-        <h2 class="style1">Reply</h2>
+        <h2 class="style1" style="color: blue;font-size: 22px; text-shadow:2px 2px #b3d1ff;
+        ">Reply</h2>
 
         <% @count = 0 %>
         <% @allthread["t_group_threads"].each do |t_group_thread| %>
@@ -100,7 +106,7 @@
             <p class="style3"> -->  <%= t_group_thread["groupthreadmsg"]%></p>
             <% end %>
         <% end %>
-        <hr>
+        <hr> 
     <% end %>
 </div>
             
