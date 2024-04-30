@@ -2,129 +2,126 @@
 	<nav class="navbar justify-content-between dropright">
 		<div class="btn-group dropright list-group nav">
 			<span class="cc list-group-item list-group-item-action "><%= @home["m_workspace"]["workspace_name"] %></span>
-			<span class="cc list-group-item list-group-item-action "><%= @home["m_user"]["name"] %></span></span>
+			<span class="cc list-group-item list-group-item-action "><%= @home["m_user"]["name"] %></span>
 		</div>
 	</nav>
 	
-<div class="wrapper">
-	<div class="row">
-		<div class="col-sm-3">
-			<nav id="sidebar">
-				<ul class="list-unstyled components" >
-					<ul class="countnumber">
-					<div id = "allcount">
-						<li class="countnumberone hover">
-							<%= link_to "全未読", "/allunread", class: 'fa fa-align-justify' %>
-						</li>
-						<% if @home["all_unread_count"] > 0 %> 
-						<li class="countnumbertwo hover">
-							<%=  @home["all_unread_count"] %>
-						</li>
-						<% end %>
-					</div>
-					</ul>
-					<li class="form-inline my-0 my-lg-0 hover">
-						<%= link_to "スレッド" , "/thread", class: 'fa fa-comments' %>
-					</li>
-					<li class="form-inline my-0 my-lg-0 hover">
-						<%= link_to "スター" , "/starlists",class: 'fa fa-star' %>
-					</li>
-					<li class="form-inline my-0 my-lg-0 hover">
-						<%= link_to "アクティピテイ" , "/mentionlists", class: 'fas fa-at'%>
-					</li>
-					<% if @home["m_user"]["admin"] == true %>
-					<li class="form-inline my-0 my-lg-0 hover">
-						<%= link_to "ユーザ管理" , usermanage_url, class: 'fa fa-edit'%>
-					</li>
-					<% end %>
-					<li class="form-inline my-0 my-lg-0 hover">
-						<%= link_to "メンバーを招待する" , memberinvite_url, class: 'fa fa-plus-circle'%>
-					</li>
-					<li>
-						<%= link_to "チャンネル" , "/channelcreate",class: 'fa fa-plus-circle hover' %>
-						<div id="channellists">
-						<% @home["m_channels"].each do |m_channel| %>
-							<% if session[:s_channel_id] !=  m_channel["id"].to_s%>
-								<ul class="countnumber">
-							<% else %>
-								<ul style= "background-color: #2E86C1" class="countnumber">
-							<% end %>
-								<li class="countnumberone">
-									<% if m_channel["channel_status"] == true%>
-										<%= link_to m_channel["channel_name"], "/m_channels/#{m_channel["id"]}", class: 'fas fa-hashtag' %>
-									<% else%>
-									<%= link_to m_channel["channel_name"], "/m_channels/#{m_channel["id"]}" , class: 'fa fa-lock'%>
-									<% end%>
-								</li>
-								<% if m_channel["message_count"] > 0 %> 
-									<li class="countnumbertwo">
-										<%=  m_channel["message_count"] %>
-									</li>
-								<% end %>
-							</ul>
-						<% end %>
-						</div>
+  <div class="wrapper">
+    <div class="row">
+      <div class="col-sm-3">
+        <nav id="sidebar">
+          <ul class="list-unstyled components" >
+            <ul class="countnumber">
+              <div id = "allcount">
+                <li class="countnumberone hover">
+                  <%= link_to "全未読", allunread_url, class: 'fa fa-align-justify' %>
+                </li>
+                <% if @home["all_unread_count"] > 0 %> 
+                <li class="countnumbertwo hover">
+                  <%= @home["all_unread_count"] %>
+                </li>
+                <% end %>
+              </div>
+            </ul>
+            <li class="form-inline my-0 my-lg-0 hover">
+              <%= link_to "スレッド" , thread_url, class: 'fa fa-comments' %>
+            </li>
+            <li class="form-inline my-0 my-lg-0 hover">
+              <%= link_to "スター" , starlists_url,class: 'fa fa-star' %>
+            </li>
+            <li class="form-inline my-0 my-lg-0 hover">
+              <%= link_to "アクティピテイ" , mentionlists_url, class: 'fas fa-at'%>
+            </li>
+            <% if @home["m_user"]["admin"] == true %>
+            <li class="form-inline my-0 my-lg-0 hover">
+              <%= link_to "ユーザ管理" , usermanage_url, class: 'fa fa-edit'%>
+            </li>
+            <% end %>
+            <li class="form-inline my-0 my-lg-0 hover">
+              <%= link_to "メンバーを招待する" , memberinvite_url, class: 'fa fa-plus-circle'%>
+            </li>
+            <li>
+              <%= link_to "チャンネル" , "/channelcreate",class: 'fa fa-plus-circle hover' %>
+              <div id="channellists">
+                <% @home["m_channels"].each do |m_channel| %>
+                  <% if session[:s_channel_id] !=  m_channel["id"].to_s%>
+                    <ul class="countnumber">
+                  <% else %>
+                    <ul style= "background-color: #2E86C1" class="countnumber">
+                  <% end %>
+                    <li class="countnumberone">
+                      <% if m_channel["channel_status"] == true%>
+                        <%= link_to m_channel["channel_name"], "/m_channels/#{m_channel["id"]}", class: 'fas fa-hashtag' %>
+                      <% else%>
+                      <%= link_to m_channel["channel_name"], "/m_channels/#{m_channel["id"]}" , class: 'fa fa-lock'%>
+                      <% end%>
+                    </li>
+                    <% if m_channel["message_count"] > 0 %> 
+                      <li class="countnumbertwo">
+                        <%=  m_channel["message_count"] %>
+                      </li>
+                    <% end %>
+                  </ul>
+                <% end %>
+              </div>
 
-						<div id="channelpubliclists">
-						<% @home["m_p_channels"].each do |m_channel| %>
-							<% unless @home["m_channelsids"].include? m_channel["id"]%>	
-								<% if session[:s_channel_id] !=  m_channel["id"].to_s%>
-								<ul class="countnumber">
-								<% else %>
-									<ul style= "background-color: #2E86C1" class="countnumber">
-								<% end %>					
-									<li class="countnumberone">
-									<% if m_channel["channel_status"] == true%>
-										<%= link_to m_channel["channel_name"], "/m_channels/#{m_channel["id"]}",  class: 'fas fa-hashtag' %>
-									<% else %>
-										<%= link_to m_channel["channel_name"], "/m_channels/#{m_channel["id"]}" , class: 'fa fa-lock'%>
-									<% end %>
-									</li>
-								</ul>
-							<% end %>
-						<% end %>
-						</div>
-					</li>
-					<li>
-						<a href="#" class="channel hover">ダイレクトメッセージ</a>							
-							<div id="userlists">
-								<ul class="countnumber">
-									<li class="countnumberone hover">
-										<%= link_to @home["m_user"]["name"]+"(自分)", "#", class: 'glyphicon glyphicon-user', style: 'word-spacing: -0.63em;color:#7AB900'%>
-									</li>
-								</ul>
-							<% @home["count"] = 0%>
-							<% @home["m_users"].each do |m_user| %>
-								<% if @home["m_user"]["id"] !=  m_user["id"] %>
-								<% if session[:s_user_id] !=  m_user["id"].to_s %>
-								<ul class="countnumber">
-								<% else %>
-								<ul style="background-color: #2E86C1" class="countnumber">
-								<% end %>
-									<li class="countnumberone">
-										<% if m_user["active_status"] == true%>
-											<%= link_to m_user["name"], "/m_users/#{m_user["id"]}", class: 'glyphicon glyphicon-user', style: 'word-spacing: -0.63em; color: yellow;'%> 
-										<% else %>
-											<%= link_to m_user["name"], "/m_users/#{m_user["id"]}", class: 'glyphicon glyphicon-user', style: 'word-spacing: -0.63em;'%> 
-										<% end %>
-									</li>
-									<% if @home["direct_msgcounts"][@home["count"]] != 0 %> 
-										<li class="countnumbertwo">
-											<%=  @home["direct_msgcounts"][@home["count"]] %>
-										</li>
-									<% end %> 	
-								</ul>
-								<% end %>
-								<% @home["count"] += 1 %>
-							<% end %>
-							</div>
-					</li>                       
-				</ul>
-			 </nav>
-		</div>
-	</div>
-	
-</div>   
-
-<div>
-
+              <div id="channelpubliclists">
+                <% @home["m_p_channels"].each do |m_channel| %>
+                  <% unless @home["m_channelsids"].include? m_channel["id"]%>	
+                    <% if session[:s_channel_id] !=  m_channel["id"].to_s%>
+                    <ul class="countnumber">
+                    <% else %>
+                      <ul style= "background-color: #2E86C1" class="countnumber">
+                    <% end %>					
+                      <li class="countnumberone">
+                      <% if m_channel["channel_status"] == true%>
+                        <%= link_to m_channel["channel_name"], "/m_channels/#{m_channel["id"]}",  class: 'fas fa-hashtag' %>
+                      <% else %>
+                        <%= link_to m_channel["channel_name"], "/m_channels/#{m_channel["id"]}" , class: 'fa fa-lock'%>
+                      <% end %>
+                      </li>
+                    </ul>
+                  <% end %>
+                <% end %>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="channel hover">ダイレクトメッセージ</a>							
+                <div id="userlists">
+                  <ul class="countnumber">
+                    <li class="countnumberone hover">
+                      <%= link_to @home["m_user"]["name"]+"(自分)", "#", class: 'glyphicon glyphicon-user', style: 'word-spacing: -0.63em;color:#7AB900'%>
+                    </li>
+                  </ul>
+                  <% @home["count"] = 0%>
+                  <% @home["m_users"].each do |m_user| %>
+                    <% if @home["m_user"]["id"] !=  m_user["id"] %>
+                    <% if session[:s_user_id] !=  m_user["id"].to_s %>
+                      <ul class="countnumber">
+                    <% else %>
+                      <ul style="background-color: #2E86C1" class="countnumber">
+                    <% end %>
+                      <li class="countnumberone">
+                        <% if m_user["active_status"] == true%>
+                          <%= link_to m_user["name"], "/m_users/#{m_user["id"]}", class: 'glyphicon glyphicon-user', style: 'word-spacing: -0.63em; color: yellow;'%> 
+                        <% else %>
+                          <%= link_to m_user["name"], "/m_users/#{m_user["id"]}", class: 'glyphicon glyphicon-user', style: 'word-spacing: -0.63em;'%> 
+                        <% end %>
+                      </li>
+                      <% if @home["direct_msgcounts"][@home["count"]] != 0 %> 
+                        <li class="countnumbertwo">
+                          <%=  @home["direct_msgcounts"][@home["count"]] %>
+                        </li>
+                      <% end %> 	
+                    </ul>
+                    <% end %>
+                    <% @home["count"] += 1 %>
+                  <% end %>
+                </div>
+              </li>                       
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>   
+  </div>
