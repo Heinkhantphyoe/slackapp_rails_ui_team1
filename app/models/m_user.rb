@@ -72,4 +72,11 @@ class MUser < ApplicationRecord
     return JSON.parse(response.body) if response.status == 200
   end 
 
+  def self.refresh(session)
+    response = fraday_api(session[:token]).get(Settings.api.refresh.create) do |request|
+      request.body = {user_id: session[:user_id]}.to_json
+    end
+  end
+
+
 end

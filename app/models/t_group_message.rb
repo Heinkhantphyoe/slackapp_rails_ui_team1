@@ -21,9 +21,9 @@ class TGroupMessage < ApplicationRecord
 
 
   private 
-  def self.showGroupThreadMessage(params, session)   
+  def self.showGroupThreadMessage(session)   
     response = fraday_api(session[:token]).post(Settings.api.t_group_thread_message.show) do |req|
-       req.body = {msgid: params[:id], s_channel_id: session[:s_channel_id], user_id: session[:user_id], s_group_message_id: session[:s_group_message_id],
+       req.body = {msgid: session[:s_group_message_id], s_channel_id: session[:s_channel_id], user_id: session[:user_id], s_group_message_id: session[:s_group_message_id],
       workspace_id: session[:workspace_id]}.to_json
     end
     JSON.parse(response.body)

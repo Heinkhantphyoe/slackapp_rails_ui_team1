@@ -102,6 +102,8 @@ Rails.application.routes.draw do
     get 'edit/:id' => 'user_manage#edit'
     get 'update/:id' => 'user_manage#update'
     
+    get '/refresh' => 'sessions#refresh'
+    
     resources :m_workspaces
     resources :m_users
     resources :m_channels

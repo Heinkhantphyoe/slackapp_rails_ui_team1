@@ -3,6 +3,11 @@ class MUsersController < ApplicationController
     # session[:user_id] = 1
     # session[:s_user_id] = params[:id]
     # session[:workspace_id] = 1
+    session.delete(:s_channel_id)
+    session.delete(:s_group_message_id)
+    session.delete(:t_direct_message_id)
+    session.delete(:r_group_size)
+
     session[:s_user_id] =  params[:id]
     session[:r_group_size] = 10
     token = session[:token]

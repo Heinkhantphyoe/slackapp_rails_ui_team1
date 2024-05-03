@@ -1,6 +1,11 @@
 class MChannelsController < ApplicationController
 
     def show
+      session.delete(:s_user_id)
+      session.delete(:t_direct_message_id)
+      session.delete(:s_group_message_id)
+      session.delete(:r_direct_size)
+
       session[:s_channel_id] =  params[:id]
       session[:r_group_size] = 10
       token = session[:token]

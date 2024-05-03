@@ -54,7 +54,7 @@ include SessionsHelper
     session.delete(:user_id)
     session.delete(:s_channel_id)
     session.delete(:s_user_id)
-    session.delete(:s_direct_message_id)
+    session.delete(:t_direct_message_id)
     session.delete(:s_group_message_id)
     session.delete(:r_direct_size)
     session.delete(:r_group_size)
@@ -62,6 +62,35 @@ include SessionsHelper
     flash.clear
     log_out if logged_in?
     redirect_to root_url
+  end
+
+  def refresh
+    MUser.refresh(session)
+
+    unless session[:user_id].nil?
+      logger.info('user_id')
+      logger.info(session[:user_id])
+      if session[:t_direct_message_id] != nil && session[:t_direct_message_id] != ""
+        #call from ApplicationController for retrieve direct thread data
+        @directThread = TDirectThread.get_direct_thread_msg(session)
+        logger.info(@directThread)
+      elsif session[:s_user_id] != nil && session[:s_user_id] != ""
+        #call from ApplicationController for retrieve direct message data
+        @direct = MUser.get_direct_messages(session)
+        logger.info(@direct)
+      elsif session[:s_group_message_id] != nil && session[:s_group_message_id] != ""
+        #call from ApplicationController for retrieve group thread data
+        @group_thread_msg = TGroupMessage.showGroupThreadMessage(session)
+        logger.info(@group_thread_msg)
+      elsif session[:s_channel_id] != nil && session[:s_channel_id] != ""
+        #call from ApplicationController for retrieve group message data
+        @m_channel = MChannel.showChannel(session)
+        logger.info(@m_channel)
+      end
+    end
+    #call from ApplicationController for retrieve home data
+    @home = Home.getHome(session)
+
   end
 
 end

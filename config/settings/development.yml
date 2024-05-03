@@ -1,6 +1,5 @@
 api_host: https://slackapi-team1.onrender.com
 api:
-  refresh: '/refreshRuby'
   m_workspace:
     create: '/m_users'
   signin:
@@ -59,3 +58,5 @@ api:
     usermanage: '/usermanage'
     edit: '/edit'
     update: '/update'
+  refresh:
+    create: '/refresh'

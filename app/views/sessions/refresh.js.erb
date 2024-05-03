@@ -1,0 +1,23 @@
+<% unless @home.nil? %>
+    $("#channellists").html("<%= j(render 'leftpanel/leftpanel', data: @home) %>");
+<% end %>
+
+<% unless @home.nil? %>
+    $("#userlists").html("<%= j(render 'leftpanel/leftpanel', data: @home) %>");
+<% end %>
+
+<% unless @direct.nil? %>
+    $("#directlist").html("<%= j(render 'direct_show/show', data: @direct) %>");
+<% end %>
+
+<% unless @directThread.nil? %>
+    $("#main").html("<%= j(render 'direct_thread_show/showthread', data: @directThread) %>");
+<% end %>
+
+<% unless @m_channel.nil? %>
+    $("#grouplist").html("<%= j(render 'group_show/groupmsglists', data: @m_channel) %>");
+<% end %>
+
+<% unless @group_thread_msg.nil? %>
+    $("#main").html("<%= j(render 'group_thread_show/showthread', data: @group_thread_msg) %>");
+<% end %>
