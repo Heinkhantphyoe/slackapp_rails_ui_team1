@@ -68,6 +68,33 @@
     <% end %>
 </div>
 
+<div>
+    <h2 class="style1">Group Thread Unread Messages</h2>
+
+    <% @count = 0 %>
+
+    <% @allunread["t_group_threads"].each do |t_group_thread| %>
+            
+    <% @allunread["t_user_channelids"].each do |id| %>
+    
+    <% if id.to_i == t_group_thread["id"] %>
+
+        <p class="style21"><%= @count += 1 %></p>
+
+        <p class="style22"><%= t_group_thread["name"]%></p>
+
+        <p class="style23"><%= DateTime.parse(t_group_thread["created_at"]).strftime("%F") %>/<%= DateTime.parse(t_group_thread["created_at"]).strftime(" %I:%M%p") %></p>
+
+        <p class="style3"> -->  <%= t_group_thread["groupthreadmsg"]%></p>
+        
+
+        <p class="style24"></p> 
+            
+    <% end %>
+    <% end %>
+    <% end %>
+</div>
+
 </div>
     
 
