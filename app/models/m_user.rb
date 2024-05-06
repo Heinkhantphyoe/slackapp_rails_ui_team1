@@ -17,8 +17,8 @@ class MUser < ApplicationRecord
   end
 
   def self.get_all_unread(session)
-    Rails.logger.info("GetAll Unread")
-    Rails.logger.info(session[:user_id])
+    # Rails.logger.info("GetAll Unread")
+    # Rails.logger.info(session[:user_id])
     response = fraday_api(session[:token]).get("/allunread") do |request|
       request.body = {
         user_id: session[:user_id]

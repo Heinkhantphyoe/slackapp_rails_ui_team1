@@ -10,6 +10,8 @@ class AllUnreadController < ApplicationController
     session.delete(:r_group_size)
 
     @allunread = MUser.get_all_unread(session)
+    logger.info("All Unread")
+    logger.info(@allunread)
     @home = Home.getHome(session)
   end
 

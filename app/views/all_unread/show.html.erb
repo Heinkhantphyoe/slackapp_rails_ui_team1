@@ -44,14 +44,15 @@
 
     <% @count = 0 %>
 
+    <% @channel_ids = [] %>     
+
     <% @allunread["t_group_messages"].each do |t_group_message| %>
-            
     <% @allunread["t_user_channelids"].each do |id| %>
     
     <% if id.to_i == t_group_message["id"] %>
-
-    <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_message["channel_name"]%></h4>
-
+    <% if !@channel_ids.include?(t_group_message["m_channel_id"])  %>
+      <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_message["channel_name"]%></h4>
+    <% end %>
     <p class="style21"><%= @count += 1 %></p>
 
     <p class="style22"><%= t_group_message["name"]%></p>
@@ -59,10 +60,9 @@
     <p class="style23"><%= DateTime.parse(t_group_message["created_at"]).strftime("%F") %>/<%= DateTime.parse(t_group_message["created_at"]).strftime(" %I:%M%p") %></p>
 
     <p class="style3"> -->  <%= t_group_message["groupmsg"]%></p>
-    
 
-    <p class="style24"></p> 
-            
+    <hr>
+    <% @channel_ids << t_group_message["m_channel_id"] %>         
     <% end %>
     <% end %>
     <% end %>
@@ -73,12 +73,16 @@
 
     <% @count = 0 %>
 
+    <% @groupthread_channelids = [] %>
+
     <% @allunread["t_group_threads"].each do |t_group_thread| %>
             
-    <% @allunread["t_user_channelids"].each do |id| %>
+    <% @allunread["t_user_channelthreadids"].each do |id| %>
     
     <% if id.to_i == t_group_thread["id"] %>
-
+    <% if !@groupthread_channelids.include?(t_group_thread["m_channel_id"])  %>
+      <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_thread["channel_name"]%></h4>
+    <% end %>
         <p class="style21"><%= @count += 1 %></p>
 
         <p class="style22"><%= t_group_thread["name"]%></p>
@@ -86,10 +90,10 @@
         <p class="style23"><%= DateTime.parse(t_group_thread["created_at"]).strftime("%F") %>/<%= DateTime.parse(t_group_thread["created_at"]).strftime(" %I:%M%p") %></p>
 
         <p class="style3"> -->  <%= t_group_thread["groupthreadmsg"]%></p>
-        
 
-        <p class="style24"></p> 
-            
+        <hr>
+        
+        <% @groupthread_channelids << t_group_thread["m_channel_id"] %>   
     <% end %>
     <% end %>
     <% end %>
