@@ -50,7 +50,8 @@
     <% @allunread["t_user_channelids"].each do |id| %>
     
     <% if id.to_i == t_group_message["id"] %>
-    <% if !@channel_ids.include?(t_group_message["m_channel_id"])  %>
+
+    <% if @channel_ids.last != t_group_message['m_channel_id'] %>
       <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_message["channel_name"]%></h4>
     <% end %>
     <p class="style21"><%= @count += 1 %></p>
@@ -80,7 +81,8 @@
     <% @allunread["t_user_channelthreadids"].each do |id| %>
     
     <% if id.to_i == t_group_thread["id"] %>
-    <% if !@groupthread_channelids.include?(t_group_thread["m_channel_id"])  %>
+
+    <% if @groupthread_channelids.last != t_group_thread['m_channel_id'] %>
       <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_thread["channel_name"]%></h4>
     <% end %>
         <p class="style21"><%= @count += 1 %></p>
