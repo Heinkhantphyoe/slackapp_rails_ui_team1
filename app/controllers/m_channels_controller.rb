@@ -10,8 +10,6 @@ class MChannelsController < ApplicationController
       session[:r_group_size] = 10
       token = session[:token]
      @m_channel = MChannel.showChannel(session)
-     Rails.logger.info('@m_channel............')
-     Rails.logger.info(@m_channel)
      @home = Home.getHome(session)
     end
 

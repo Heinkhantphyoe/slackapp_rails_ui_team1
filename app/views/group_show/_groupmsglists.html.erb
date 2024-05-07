@@ -47,7 +47,10 @@
                         <% else %>
                         <%= link_to "",  groupstar_path(:id => t_group_message["id"]), class:'far fa-star'%>
                         <% end %>
+
+                        <% if  @home["m_user"]["id"] == t_group_message["m_user_id"] %>
                         <%= link_to "",  delete_groupmsg_path(:id => t_group_message["id"]), class:'glyphicon glyphicon-trash left-margin'%>
+                        <% end %>
 
                         <p class="style3"> -->  <%= t_group_message["groupmsg"]%></p>
                         <hr>

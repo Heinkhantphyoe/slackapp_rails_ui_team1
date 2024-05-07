@@ -38,7 +38,9 @@
                     <%= link_to "",  starthread_path(:id => t_direct_thread["id"]), class:'far fa-star' %></li>
             <% end %> 
             
+            <% if  @home["m_user"]["id"] == t_direct_thread["m_user_id"] %>
             <%= link_to "",  delete_directthread_path(:id => t_direct_thread["id"]), class:'glyphicon glyphicon-trash left-margin'%>
+            <% end %>
             <p class="style3"> -->  <%= t_direct_thread["directthreadmsg"] %></p>
                 
         <% end %>
