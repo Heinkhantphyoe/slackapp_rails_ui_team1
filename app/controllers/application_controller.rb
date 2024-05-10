@@ -1,5 +1,4 @@
 class ApplicationController < ActionController::Base
-
   def checkloginuser
     unless session[:workspace_id].nil?
       redirect_to home_url
@@ -24,5 +23,4 @@ class ApplicationController < ActionController::Base
       end
     end
   end
-
 end

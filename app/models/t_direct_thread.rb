@@ -23,8 +23,6 @@ class TDirectThread < ApplicationRecord
   end
 
   def self.delete_direct_thread_messages(session, params)
-    Rails.logger.info("params[:id]")
-    Rails.logger.info(params[:id])
     response = fraday_api(session[:token]).delete("/directthreadmsg") do |request|
         request.headers['Content-Type'] = 'application/json'
         request.body = {
@@ -33,6 +31,4 @@ class TDirectThread < ApplicationRecord
     end
     return response
   end
-
-
 end

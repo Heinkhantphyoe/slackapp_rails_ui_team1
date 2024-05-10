@@ -19,5 +19,4 @@ class UserManage < ApplicationRecord
     end
     return JSON.parse(response.body) if response.status == 200
   end
-
 end

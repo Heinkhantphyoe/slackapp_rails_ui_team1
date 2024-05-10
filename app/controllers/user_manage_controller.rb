@@ -11,12 +11,7 @@ class UserManageController < ApplicationController
 
     token = session[:token]
 
-    # params[:workspace_id] = session[:workspace_id]
     @usermanage = UserManage.get_usermanage(session)
-    Rails.logger.info('Usermanage%%%%%%%%%%%%')
-    Rails.logger.info(@usermanage)
-    # params[:user_id] = session[:user_id]
-
     @home = Home.getHome(session)
   end
 

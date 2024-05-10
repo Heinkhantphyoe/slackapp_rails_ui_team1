@@ -11,5 +11,4 @@ class StarListsController < ApplicationController
     @allstarlists = MUser.get_all_stars(session)
     @home = Home.getHome(session)
   end
-
 end

@@ -18,9 +18,6 @@ class TDirectMessage < ApplicationRecord
           id: params[:id]
         }.to_json
     end
-    Rails.logger.info("DELETE msg")
-    Rails.logger.info(response)
     return response
   end
-
 end

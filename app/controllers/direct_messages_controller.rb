@@ -29,10 +29,8 @@ class DirectMessagesController < ApplicationController
     if session[:s_user_id].nil?
         redirect_to home_url
     else
-      Rails.logger.info("delete thread")
-      Rails.logger.info(session[:t_direct_message_id])
-        TDirectThread.delete_direct_thread_messages(session,params)
-        redirect_to "/t_direct_messages/#{session[:t_direct_message_id]}"
+    TDirectThread.delete_direct_thread_messages(session,params)
+    redirect_to "/t_direct_messages/#{session[:t_direct_message_id]}"
     end
   end
 end

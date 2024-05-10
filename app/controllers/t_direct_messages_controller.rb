@@ -8,5 +8,4 @@ class TDirectMessagesController < ApplicationController
     @directThread = TDirectThread.get_direct_thread_msg(session)
     @home = Home.getHome(session)
   end
-
 end

@@ -1,43 +1,39 @@
-   
 <div class = "txtmsg">	
-<% @count = 0 %>
-    <div id="directlist">
-        <div class = "title">			
-            <h2 class="style1"><%= @direct["s_user"]["name"]%></h2>
-        </div>
-        
-        <div class="style1" style="padding-top: 80px">
-                <%= link_to "Load Mode",  "" , class:'glyphicon glyphicon-refresh', style: 'word-spacing: -0.63em;'%>
-        </div>
-            <%  @direct["t_direct_message_dates"].each do |t_direct_date| %>
-            <% if @direct["t_direct_message_datesize"].include?t_direct_date["created_date"].to_s %>
-                    <h2 class="style1"><%= t_direct_date["created_date"].to_s %></h2>
-                <% @direct["t_direct_messages"].each do |t_direct_message| %>
-                    <% if t_direct_date["created_date"].to_s == Date.parse(t_direct_message["created_at"]).strftime("%F").to_s %>
-                        <p class="style21"><%= @count += 1 %></p>
-                        <p class="style22"><%= t_direct_message["name"]%></p> 
-                        <p class="style23">
-                        <%= DateTime.parse(t_direct_message["created_at"]).strftime("%I:%M%p") %>
-                        </p>
-                        <p class="style24"><%= link_to t_direct_message["count"],  t_direct_message_path(id: t_direct_message["id"]), class: 'fab fa-facebook-messenger'%></p>
-                        
-                        <% if @direct["t_direct_star_msgids"].include? t_direct_message["id"] %>
-                            <%= link_to "",  unstar_path(:id => t_direct_message["id"]), class:'fas fa-star'%>
-                        <% else %>
-                            <%= link_to "",  star_path(:id => t_direct_message["id"]), class:'far fa-star'%>
-                        <% end %>
-                        
-                        <% if  @home["m_user"]["id"] == t_direct_message["send_user_id"] %>
-                        <%= link_to "",  delete_directmsg_path(:id => t_direct_message["id"]), class:'glyphicon glyphicon-trash left-margin'%>
-                        <% end %>
-
-                        <p class="style3"> -->  <%= t_direct_message["directmsg"]%></p>
-
-                    <% end %>
-                <% end %>
-            <% end %>
-        <% end %>
+  <% @count = 0 %>
+  <div id="directlist">
+    <div class = "title">			
+      <h2 class="style1"><%= @direct["s_user"]["name"]%></h2>
     </div>
+    
+    <div class="style1" style="padding-top: 80px">
+      <%= link_to "Load Mode",  "" , class:'glyphicon glyphicon-refresh', style: 'word-spacing: -0.63em;'%>
+    </div>
+    <%  @direct["t_direct_message_dates"].each do |t_direct_date| %>
+      <% if @direct["t_direct_message_datesize"].include?t_direct_date["created_date"].to_s %>
+        <h2 class="style1"><%= t_direct_date["created_date"].to_s %></h2>
+        <% @direct["t_direct_messages"].each do |t_direct_message| %>
+          <% if t_direct_date["created_date"].to_s == Date.parse(t_direct_message["created_at"]).strftime("%F").to_s %>
+            <p class="style21"><%= @count += 1 %></p>
+            <p class="style22"><%= t_direct_message["name"]%></p> 
+            <p class="style23">
+            <%= DateTime.parse(t_direct_message["created_at"]).strftime("%I:%M%p") %>
+            </p>
+            <p class="style24"><%= link_to t_direct_message["count"],  t_direct_message_path(id: t_direct_message["id"]), class: 'fab fa-facebook-messenger'%></p>
+            
+            <% if @direct["t_direct_star_msgids"].include? t_direct_message["id"] %>
+              <%= link_to "",  unstar_path(:id => t_direct_message["id"]), class:'fas fa-star'%>
+            <% else %>
+              <%= link_to "",  star_path(:id => t_direct_message["id"]), class:'far fa-star'%>
+            <% end %>
+            <% if  @home["m_user"]["id"] == t_direct_message["send_user_id"] %>
+              <%= link_to "",  delete_directmsg_path(:id => t_direct_message["id"]), class:'glyphicon glyphicon-trash left-margin'%>
+            <% end %>
+            <p class="style3"> -->  <%= t_direct_message["directmsg"]%></p>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
  </div>
 
  <script>
