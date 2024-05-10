@@ -1,31 +1,22 @@
 class MUser < ApplicationRecord
-  # extend ActiveModel::Naming
-  # include ActiveModel::Conversion
-  # def persisted?
-  #     false
-  # end
-
   def self.get_direct_messages(session)
-      response = fraday_api(session[:token]).get("/m_users/#{session[:s_user_id]}") do |request|
-          request.body = { 
-            workspace_id: session[:workspace_id],
-            user_id: session[:user_id],
-            r_group_size: session[:r_group_size]
-          }.to_json
-      end  
-      return JSON.parse(response.body)
+    response = fraday_api(session[:token]).get("/m_users/#{session[:s_user_id]}") do |request|
+    request.body = { 
+      workspace_id: session[:workspace_id],
+      user_id: session[:user_id],
+      r_group_size: session[:r_group_size]
+    }.to_json
+    end  
+    return JSON.parse(response.body)
   end
 
   def self.get_all_unread(session)
-    # Rails.logger.info("GetAll Unread")
-    # Rails.logger.info(session[:user_id])
     response = fraday_api(session[:token]).get("/allunread") do |request|
       request.body = {
-        user_id: session[:user_id]
+        user_id: session[:user_id],
+        workspace_id: session[:workspace_id]
      }.to_json
     end
-    Rails.logger.info("Unread]]]]]")
-    Rails.logger.info(response)
     return JSON.parse(response.body)
   end
 
@@ -77,6 +68,4 @@ class MUser < ApplicationRecord
       request.body = {user_id: session[:user_id]}.to_json
     end
   end
-
-
 end

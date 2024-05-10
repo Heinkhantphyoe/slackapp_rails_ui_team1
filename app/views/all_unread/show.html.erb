@@ -1,45 +1,41 @@
 <% provide(:title, 'All Unread') %>
 <div id="main">
-
-<h1>All Unread Lists</h1>
-
-<div>
+  <h1>All Unread Lists</h1>
+  <div>
     <h2 class="style1">Direct Unread Messages</h2>
-
     <% @count = 0 %>
     <% @allunread["t_direct_messages"].each do |t_direct_message| %>
 
-    <p class="style21"><%= @count += 1 %></p>
+      <p class="style21"><%= @count += 1 %></p>
 
-    <p class="style22"><%= t_direct_message["name"]%></p>
-    
-    <p class="style23"><%= Date.parse(t_direct_message["created_at"]).strftime("%F") %>/<%= Date.parse(t_direct_message["created_at"]).strftime("%I:%M%p") %></p>
-            
-    <p class="style3"> -->  <%= t_direct_message["directmsg"]%></p>
-    <hr>
+      <p class="style22"><%= t_direct_message["name"]%></p>
+      
+      <p class="style23"><%= Date.parse(t_direct_message["created_at"]).strftime("%F") %>/<%= Date.parse(t_direct_message["created_at"]).strftime("%I:%M%p") %></p>
+              
+      <p class="style3"> -->  <%= t_direct_message["directmsg"]%></p>
+      <hr>
+    <% end %>
+  </div>
+
+  <div>
+    <h2 class="style1">Direct Unread Threads</h2>
+
+    <% @count = 0 %>
+    <% @allunread["t_direct_threads"].each do |t_direct_thread| %>
+
+      <p class="style21"><%= @count += 1 %></p>
+
+      <p class="style22"><%= t_direct_thread["name"]%></p>
+
+      <p class="style23"><%= Date.parse(t_direct_thread["created_at"]).strftime("%F") %>/<%= Date.parse(t_direct_thread["created_at"]).strftime(" %I:%M%p") %></p>
+
+      <p class="style3"> -->  <%= t_direct_thread["directthreadmsg"]%></p>
+      <hr>
     <% end %>
 
-</div>
+  </div>
 
-<div>
-        <h2 class="style1">Direct Unread Threads</h2>
-
-        <% @count = 0 %>
-        <% @allunread["t_direct_threads"].each do |t_direct_thread| %>
-
-            <p class="style21"><%= @count += 1 %></p>
-
-            <p class="style22"><%= t_direct_thread["name"]%></p>
-
-            <p class="style23"><%= Date.parse(t_direct_thread["created_at"]).strftime("%F") %>/<%= Date.parse(t_direct_thread["created_at"]).strftime(" %I:%M%p") %></p>
-
-            <p class="style3"> -->  <%= t_direct_thread["directthreadmsg"]%></p>
-        <hr>
-    <% end %>
-
-</div>
-
-<div>
+  <div>
     <h2 class="style1">Group Unread Messages</h2>
 
     <% @count = 0 %>
@@ -47,63 +43,55 @@
     <% @channel_ids = [] %>     
 
     <% @allunread["t_group_messages"].each do |t_group_message| %>
-    <% @allunread["t_user_channelids"].each do |id| %>
-    
-    <% if id.to_i == t_group_message["id"] %>
+      <% @allunread["t_user_channelids"].each do |id| %>
+      
+        <% if id.to_i == t_group_message["id"] %>
 
-    <% if @channel_ids.last != t_group_message['m_channel_id'] %>
-      <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_message["channel_name"]%></h4>
+          <% if @channel_ids.last != t_group_message['m_channel_id'] %>
+            <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_message["channel_name"]%></h4>
+          <% end %>
+          <p class="style21"><%= @count += 1 %></p>
+
+          <p class="style22"><%= t_group_message["name"]%></p>
+
+          <p class="style23"><%= DateTime.parse(t_group_message["created_at"]).strftime("%F") %>/<%= DateTime.parse(t_group_message["created_at"]).strftime(" %I:%M%p") %></p>
+
+          <p class="style3"> -->  <%= t_group_message["groupmsg"]%></p>
+
+          <hr>
+          <% @channel_ids << t_group_message["m_channel_id"] %>         
+        <% end %>
+      <% end %>
     <% end %>
-    <p class="style21"><%= @count += 1 %></p>
+  </div>
 
-    <p class="style22"><%= t_group_message["name"]%></p>
-
-    <p class="style23"><%= DateTime.parse(t_group_message["created_at"]).strftime("%F") %>/<%= DateTime.parse(t_group_message["created_at"]).strftime(" %I:%M%p") %></p>
-
-    <p class="style3"> -->  <%= t_group_message["groupmsg"]%></p>
-
-    <hr>
-    <% @channel_ids << t_group_message["m_channel_id"] %>         
-    <% end %>
-    <% end %>
-    <% end %>
-</div>
-
-<div>
-    <h2 class="style1">Group Thread Unread Messages</h2>
-
-    <% @count = 0 %>
-
-    <% @groupthread_channelids = [] %>
-
-    <% @allunread["t_group_threads"].each do |t_group_thread| %>
-            
-    <% @allunread["t_user_channelthreadids"].each do |id| %>
-    
-    <% if id.to_i == t_group_thread["id"] %>
-
-    <% if @groupthread_channelids.last != t_group_thread['m_channel_id'] %>
-      <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_thread["channel_name"]%></h4>
-    <% end %>
-        <p class="style21"><%= @count += 1 %></p>
-
-        <p class="style22"><%= t_group_thread["name"]%></p>
-
-        <p class="style23"><%= DateTime.parse(t_group_thread["created_at"]).strftime("%F") %>/<%= DateTime.parse(t_group_thread["created_at"]).strftime(" %I:%M%p") %></p>
-
-        <p class="style3"> -->  <%= t_group_thread["groupthreadmsg"]%></p>
-
-        <hr>
+  <div>
+      <h2 class="style1">Group Thread Unread Messages</h2>
+      <% @count = 0 %>
+      <% @groupthread_channelids = [] %>
+      <% @allunread["t_group_threads"].each do |t_group_thread| %>
+              
+        <% @allunread["t_user_channelthreadids"].each do |id| %>
         
-        <% @groupthread_channelids << t_group_thread["m_channel_id"] %>   
-    <% end %>
-    <% end %>
-    <% end %>
-</div>
+        <% if id.to_i == t_group_thread["id"] %>
+          <% if @groupthread_channelids.last != t_group_thread['m_channel_id'] %>
+            <h4 class="style2" style="color: blue; text-shadow: 2px 2px #b3d1ff; font-size: 22px"><%= t_group_thread["channel_name"]%></h4>
+          <% end %>
+          <p class="style21"><%= @count += 1 %></p>
 
+          <p class="style22"><%= t_group_thread["name"]%></p>
+
+          <p class="style23"><%= DateTime.parse(t_group_thread["created_at"]).strftime("%F") %>/<%= DateTime.parse(t_group_thread["created_at"]).strftime(" %I:%M%p") %></p>
+
+          <p class="style3"> -->  <%= t_group_thread["groupthreadmsg"]%></p>
+          <hr>
+          <% @groupthread_channelids << t_group_thread["m_channel_id"] %>   
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
 </div>
     
-
 <div>
-    <%= render 'leftpanel/leftpanel' %>
+  <%= render 'leftpanel/leftpanel' %>
 </div>

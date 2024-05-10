@@ -4,13 +4,8 @@ class Signin < ApplicationRecord
     response = fraday_api.post(Settings.api.signin.create) do |request|
     request.body = { workspace_name: params[:workspace_name], email: params[:email],  password: params[:password]}.to_json
     end
-    Rails.logger.info('#######Response ##########')
-    Rails.logger.info(response)
-    Rails.logger.info(response.body['errors'])
     return JSON.parse(response.body) if response.status == 200
-    # response
   end 
-
 
   def self.destroy(params)
     response = fraday_api.delete(Settings.api.signin.destroy) do |request|
@@ -25,5 +20,4 @@ class Signin < ApplicationRecord
     end
     return JSON.parse(response.body) if response.status == 200
   end
-  
 end

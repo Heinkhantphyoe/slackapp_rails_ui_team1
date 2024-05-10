@@ -53,63 +53,63 @@ Rails.application.routes.draw do
 
   # delete 'logout' =>  'sessions#destroy'
 
-    # channels
-    get '/channelcreate' => 'm_channels#new'
-    post '/channelcreate' => 'm_channels#create'
-  
-    get '/m_channels/:id' => 'm_channels#show'
-    get '/channeledit/:id' => 'm_channels#edit'
-    post '/channeledit/:id' => 'm_channels#update'
-    get '/delete_channel/:id' => 'm_channels#delete'
-    get '/channeluserjoin' => 'm_channels#join'
-    #channels routes end
-  
-    #channel user routes
-    get '/channeluser' =>  'channel_user#show'
-    post '/channeluser/destroy' => "channel_user#destroy"
-    post '/channeluseradd' => 'channel_user#create'
-    get 'channeluserjoin' => 'channel_user#join'
+  # channels
+  get '/channelcreate' => 'm_channels#new'
+  post '/channelcreate' => 'm_channels#create'
 
-    #channel user routes end
-  
-    #group message or channel message
-    post '/groupmsg' => 'group_message#show'
-    post '/groupthreadmsg' => 'group_message#showthread'
-    get 'delete_groupmsg' => "group_message#deletemsg"
-    ##group message end
-  
-  
-    ##group star
-    get '/groupstar' => 't_group_star_msg#create'
-    get '/groupunstar' => 't_group_star_msg#destroy'
-    get '/groupstarthread' => 't_group_star_thread#create'
-    get '/groupunstarthread' => 't_group_star_thread#destroy'
-  
-    ##group star end
-  
-    ##group thread message
-    post '/groupthreadmsg' => 'group_message#showthread'
-    get '/delete_groupthread' => "group_message#deletethread"
-      ##group thread message end  
+  get '/m_channels/:id' => 'm_channels#show'
+  get '/channeledit/:id' => 'm_channels#edit'
+  post '/channeledit/:id' => 'm_channels#update'
+  get '/delete_channel/:id' => 'm_channels#delete'
+  get '/channeluserjoin' => 'm_channels#join'
+  #channels routes end
 
-    get 'memberinvite' => 'member_invitation#new'
-    post 'memberinvite' => 'member_invitation#invite'
+  #channel user routes
+  get '/channeluser' =>  'channel_user#show'
+  post '/channeluser/destroy' => "channel_user#destroy"
+  post '/channeluseradd' => 'channel_user#create'
+  get 'channeluserjoin' => 'channel_user#join'
+
+  #channel user routes end
+
+  #group message or channel message
+  post '/groupmsg' => 'group_message#show'
+  post '/groupthreadmsg' => 'group_message#showthread'
+  get 'delete_groupmsg' => "group_message#deletemsg"
+  ##group message end
   
-    get 'confirminvitation' => 'm_users#confirm'
-    post 'confirminvitation' => 'm_users#member_confirm'
   
-    get 'usermanage' => 'user_manage#usermanage'
-    get 'edit/:id' => 'user_manage#edit'
-    get 'update/:id' => 'user_manage#update'
+  ##group star
+  get '/groupstar' => 't_group_star_msg#create'
+  get '/groupunstar' => 't_group_star_msg#destroy'
+  get '/groupstarthread' => 't_group_star_thread#create'
+  get '/groupunstarthread' => 't_group_star_thread#destroy'
+
+  ##group star end
+
+  ##group thread message
+  post '/groupthreadmsg' => 'group_message#showthread'
+  get '/delete_groupthread' => "group_message#deletethread"
+    ##group thread message end  
+
+  get 'memberinvite' => 'member_invitation#new'
+  post 'memberinvite' => 'member_invitation#invite'
+
+  get 'confirminvitation' => 'm_users#confirm'
+  post 'confirminvitation' => 'm_users#member_confirm'
+
+  get 'usermanage' => 'user_manage#usermanage'
+  get 'edit/:id' => 'user_manage#edit'
+  get 'update/:id' => 'user_manage#update'
+  
+  get '/refresh' => 'sessions#refresh'
     
-    get '/refresh' => 'sessions#refresh'
-    
-    resources :m_workspaces
-    resources :m_users
-    resources :m_channels
-    resources :t_direct_messages
-    resources :t_group_messages
+  resources :m_workspaces
+  resources :m_users
+  resources :m_channels
+  resources :t_direct_messages
+  resources :t_group_messages
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+# Defines the root path route ("/")
+# root "posts#index"
 end

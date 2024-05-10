@@ -6,7 +6,7 @@ class MentionListsController < ApplicationController
     session.delete(:s_group_message_id)
     session.delete(:r_direct_size)
     session.delete(:r_group_size)
-
+    
     @mentionlists = MUser.get_all_mention(session)
     token = session[:token]
     @home = Home.getHome(session)

@@ -26,5 +26,4 @@ class GroupMessageController < ApplicationController
     TGroupMessage.deleteThread(params, session)
     redirect_to "/t_group_messages/#{session[:s_group_message_id]}"
   end
-
 end

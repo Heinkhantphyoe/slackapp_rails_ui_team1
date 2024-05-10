@@ -1,5 +1,4 @@
 class TGroupMessage < ApplicationRecord
-
   private 
   def self.showGroupMessage(params, session)   
     fraday_api(session[:token]).post(Settings.api.t_group_message.create) do |req|
@@ -41,7 +40,6 @@ class TGroupMessage < ApplicationRecord
         s_group_message_id: session[:s_group_message_id]
       }.to_json
     end
-    # return JSON.parse(response.body)
   end
 
   private

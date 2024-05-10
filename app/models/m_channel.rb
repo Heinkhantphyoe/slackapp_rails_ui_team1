@@ -8,8 +8,6 @@ class MChannel < ApplicationRecord
       request.body = { m_channel: { channel_name: params[:channel_name], channel_status: params[:channel_status],
                        workspace_id: session[:workspace_id], user_id: session[:user_id]}}.to_json
     end
-    Rails.logger.info("Channellllll")
-    Rails.logger.info(response)
     return JSON.parse(response.body)
   end
 
@@ -18,12 +16,8 @@ class MChannel < ApplicationRecord
     response = fraday_api(session[:token]).get("#{Settings.api.m_channel.show}") do |request|
       request.body = {id: session[:s_channel_id], workspace_id: session[:workspace_id], user_id: session[:user_id]}.to_json
     end
-
-    # response = fraday_api.get("#{Settings.api.m_channel.create}/channelshow/#{id}");
     JSON.parse(response.body)
   end
-
-  private 
   
   private
   def self.editChannel(session,id)
@@ -44,7 +38,7 @@ class MChannel < ApplicationRecord
   end
 
   private 
-  def self.deleteChannel(params)
+  def self.deleteChannel(session,params)
     response = fraday_api(session[:token]).post(Settings.api.m_channel.destroy) do |request|
       request.body = { s_channel_id: params[:id]}.to_json
     end
@@ -57,5 +51,4 @@ class MChannel < ApplicationRecord
     end
     return JSON.parse(response.body)
   end
-  
 end

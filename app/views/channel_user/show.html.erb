@@ -1,70 +1,70 @@
 <div id="main">
-        <div class = "txtmsg">
-            <% @count = 0 %>
-            <div class="title" >
-              <h2 class="style1"><%= @channel_users["s_channel"]["channel_name"] %></h2>
-            </div>
-            <div class="container" style="padding-top: 60px;">
-            <% if @home["m_channelsids"].include?@channel_users["s_channel"]["id"].to_i %>
-                  <div class="col-md-6 col-md-offset-3">
-                  <%= form_tag(channeluseradd_path,method: "post") do %>
-                    <div class="col-md-3">
-                      <%= label_tag(:q, "User List:") %> 
-                    </div>
-                      <div class="col-md-5">
-                      <select name="user_id">
-                        <%  @channel_users["w_users"].each do |wuser| %>
-                          <% unless @channel_users["c_users_id"].include?(wuser["id"].to_i) %>
-                            <option value="<%= wuser["id"] %>"><%= wuser["name"] %></option>
-                          <% end %>
-                        <% end %>
-                      </select>
-                      </div>
-                    <div class="col-md-2">
-                      <%= submit_tag("Add", :class=> "btn btn-primary")%>
-                    </div>
-                  <% end %>
-                  </div>
-            <% end %>
-            </div>
-          <% if @home["m_channelsids"].include?@channel_users["s_channel"]["id"].to_i %>
-           <hr>
-          <% end %>
-            <div>
-              <div class="col-md-4" id="cuserlist">
-                  <p class="channelno">番号 </p>
-                </div>
-                <div class="col-md-2" >
-                  <p class="style22">ユーザ名</p>
-                </div>
-                <div class="col-md-3">
-                  <p class="style23">メールアドレス</p>
-                </div>
-                <div class="col-md-3">
-                      <p class="style24" >セットアップ</p>
-                </div>
-                <% @channel_users["c_users"].each do |c_user| %>
-                <div class="col-md-4" id="cuserlist">
-                  <p class="style21"><%= @count += 1 %></p>
-                </div>
-                <div class="col-md-2" >
-                  <p class="style22"><%= c_user["name"]%></p>
-                </div>
-                <div class="col-md-3">
-                  <p class="style23"><%= c_user["email"] %></p>
-                </div>
-                <div class="col-md-3">
-                  <% if c_user["created_admin"] == false and @home["m_channelsids"].include?@channel_users["s_channel"]["id"].to_i %>
-                    <%= form_with url: "/channeluser/destroy", method: :post do |form| %>
-                        <%= form.hidden_field :user_id,value: c_user["id"] %>
-                        <%= form.hidden_field :channel_id, value: @channel_users["s_channel"]["id"] %>
-                        <%= form.submit "Remove", class: "btn btn-remove", style: "color: red; background-color: transparent; font-weight:bold; padding: 0; width: 100px; margin-left: 150px; margin-top: 11px;" %>
-                    <% end %>
-                  <% end %>
-                </div>
-                <% end %>
-            <div>
+  <div class = "txtmsg">
+    <% @count = 0 %>
+    <div class="title" >
+      <h2 class="style1"><%= @channel_users["s_channel"]["channel_name"] %></h2>
     </div>
+    <div class="container" style="padding-top: 60px;">
+      <% if @home["m_channelsids"].include?@channel_users["s_channel"]["id"].to_i %>
+        <div class="col-md-6 col-md-offset-3">
+          <%= form_tag(channeluseradd_path,method: "post") do %>
+            <div class="col-md-3">
+              <%= label_tag(:q, "User List:") %> 
+            </div>
+            <div class="col-md-5">
+              <select name="user_id">
+                <%  @channel_users["w_users"].each do |wuser| %>
+                  <% unless @channel_users["c_users_id"].include?(wuser["id"].to_i) %>
+                    <option value="<%= wuser["id"] %>"><%= wuser["name"] %></option>
+                  <% end %>
+                <% end %>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <%= submit_tag("Add", :class=> "btn btn-primary")%>
+            </div>
+          <% end %>
+          </div>
+      <% end %>
+    </div>
+    <% if @home["m_channelsids"].include?@channel_users["s_channel"]["id"].to_i %>
+      <hr>
+    <% end %>
+    <div>
+      <div class="col-md-4" id="cuserlist">
+        <p class="channelno">番号 </p>
+      </div>
+      <div class="col-md-2" >
+        <p class="style22">ユーザ名</p>
+      </div>
+      <div class="col-md-3">
+        <p class="style23">メールアドレス</p>
+      </div>
+      <div class="col-md-3">
+        <p class="style24" >セットアップ</p>
+      </div>
+      <% @channel_users["c_users"].each do |c_user| %>
+        <div class="col-md-4" id="cuserlist">
+          <p class="style21"><%= @count += 1 %></p>
+        </div>
+        <div class="col-md-2" >
+          <p class="style22"><%= c_user["name"]%></p>
+        </div>
+        <div class="col-md-3">
+          <p class="style23"><%= c_user["email"] %></p>
+        </div>
+        <div class="col-md-3">
+          <% if c_user["created_admin"] == false and @home["m_channelsids"].include?@channel_users["s_channel"]["id"].to_i %>
+            <%= form_with url: "/channeluser/destroy", method: :post do |form| %>
+              <%= form.hidden_field :user_id,value: c_user["id"] %>
+              <%= form.hidden_field :channel_id, value: @channel_users["s_channel"]["id"] %>
+              <%= form.submit "Remove", class: "btn btn-remove", style: "color: red; background-color: transparent; font-weight:bold; padding: 0; width: 100px; margin-left: 150px; margin-top: 11px;" %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    <div>
+  </div>
 </div>
 <div>
   <%= render 'leftpanel/leftpanel' %>
