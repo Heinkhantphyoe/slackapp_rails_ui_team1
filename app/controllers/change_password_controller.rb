@@ -24,7 +24,7 @@ class ChangePasswordController < ApplicationController
       flash[:danger] = response["error"]
       redirect_to change_password_path
     else
-      flash[:success] = "Change Password Successful."
+      flash[:success] = "おめでとう！ パスワードの変更が成功しました。"
       redirect_to home_path
     end
   end

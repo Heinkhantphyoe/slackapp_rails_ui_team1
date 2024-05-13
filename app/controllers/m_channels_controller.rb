@@ -19,18 +19,27 @@ class MChannelsController < ApplicationController
     @home = Home.getHome(session)
   end
 
-  def create
-    status = MChannel.createChannel(channel_params, session)
-    # token = session[:token]
-    @home = Home.getHome(session)
-    if status
-      flash[:success] = "Channel create Successful."
-      redirect_to "/home"
-    else
-      flash[:danger] = "Channel Name can't be blank."
-      render 'm_channels/new'
+    def create
+      status = MChannel.createChannel(channel_params, session)
+      # token = session[:token]
+      @home = Home.getHome(session)
+      if status
+        flash[:success] = "Channel create Successful."
+        redirect_to "/home"
+      else
+        flash[:danger] = "Channel Name can't be blank."
+        render 'm_channels/new'
+      end
+
+        # if status['error'].present?
+        #   flash[:danger] = "Channel Name can't be blank."
+        #   render 'm_channels/new'          
+        # else
+        #   flash[:success] = "Channel create Successful."
+        #   redirect_to "/home"
+          
+        # end
     end
-  end
 
   def edit
     @channel = MChannel.editChannel(session, params[:id])
@@ -43,10 +52,10 @@ class MChannelsController < ApplicationController
     ("Update")
     (status)
     if status
-      flash[:success] = "Channel update Successful."
+      flash[:success] = "おめでとう！ チャンネルの更新が成功しました。"
       redirect_to "/home"
     else
-      flash[:danger] = "Channel Name can't be blank."
+      flash[:danger] = "チャンネル名を入れてください。"
       redirect_to "/channeledit/#{params[:id]}"
     end
   end
