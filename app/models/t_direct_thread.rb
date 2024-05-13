@@ -5,7 +5,8 @@ class TDirectThread < ApplicationRecord
       request.body = { 
         directthreadmsg: session[:message],
         t_direct_message_id: session[:t_direct_message_id],
-        m_user_id: session[:user_id]
+        m_user_id: session[:user_id],
+        receive_user_id: session[:s_user_id]
       }.to_json
     end
     return response
