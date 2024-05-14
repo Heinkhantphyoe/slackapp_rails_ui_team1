@@ -17,11 +17,11 @@ COPY Gemfile ${ROOT}/Gemfile
 COPY Gemfile.lock ${ROOT}/Gemfile.lock
 RUN bundle install
 # japanese setting
-RUN sed -i -E 's/# (ja_JP.UTF-8)/\1/' /etc/locale.gen \
-  && locale-gen
-ENV LANG=ja_JP.UTF-8 \
-    BUNDLE_PATH=vendor/bundle \
-    BUNDLE_APP_CONFIG=${ROOT}/.bundle
+# RUN sed -i -E 's/# (ja_JP.UTF-8)/\1/' /etc/locale.gen \
+#   && locale-gen
+# ENV LANG=ja_JP.UTF-8 \
+#     BUNDLE_PATH=vendor/bundle \
+#     BUNDLE_APP_CONFIG=${ROOT}/.bundle
 COPY . ${ROOT}
 # entrypoint
 COPY entrypoint.sh /usr/bin/
