@@ -26,7 +26,7 @@
               <%= link_to "",  star_path(:id => t_direct_message["id"]), class:'far fa-star'%>
             <% end %>
             <% if  @home["m_user"]["id"] == t_direct_message["send_user_id"] %>
-              <%= link_to "",  delete_directmsg_path(:id => t_direct_message["id"]), class:'glyphicon glyphicon-trash'%>
+              <p class="style24"><%= link_to "",  delete_directmsg_path(:id => t_direct_message["id"]), class:'glyphicon glyphicon-trash'%></p>
             <% end %>
             <p class="style3"> -->  <%= t_direct_message["directmsg"]%></p>
           <% end %>
