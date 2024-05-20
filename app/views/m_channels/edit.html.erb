@@ -6,7 +6,6 @@
         <%= f.hidden_field :id , value: @channel.id %>
         <div class="col-md-1">
           <% if @channel.channel_status==false%>
-            </div>
             <%= f.radio_button :channel_status,'0',:checked=>true  %>           
             <div class="col-md-3">
               <%= f.label :プライベート %>
@@ -19,7 +18,6 @@
             </div>
           <%else%>
             <%= f.radio_button :channel_status,'0' %>
-            </div>
             <div class="col-md-3">
               <%= f.label :プライベート %>
             </div>
@@ -29,7 +27,8 @@
             <div class="col-md-3">
               <%= f.label :パブリック %>
             </div>
-        <%end%>
+          <%end%>
+        </div>
         <br><br>
         <%= f.label :ChannelName%>
         <%= f.text_field :channel_name,value: @channel.channel_name, class:'form-control'%>
