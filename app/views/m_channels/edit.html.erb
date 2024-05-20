@@ -4,9 +4,10 @@
     <div class="col-md-6 col-md-offset-4">
       <%=form_for :m_channel , url: "/channeledit/#{@channel.id}",method: :post do |f| %>
         <%= f.hidden_field :id , value: @channel.id %>
-        <div class="col-md-1">
           <% if @channel.channel_status==false%>
-            <%= f.radio_button :channel_status,'0',:checked=>true  %>           
+            <div class="col-md-1">
+              <%= f.radio_button :channel_status,'0',:checked=>true  %>  
+            </div>         
             <div class="col-md-3">
               <%= f.label :プライベート %>
             </div>
@@ -17,7 +18,9 @@
               <%= f.label :パブリック %>
             </div>
           <%else%>
-            <%= f.radio_button :channel_status,'0' %>
+            <div class="col-md-1">
+              <%= f.radio_button :channel_status,'0' %>
+            </div>
             <div class="col-md-3">
               <%= f.label :プライベート %>
             </div>
@@ -27,8 +30,7 @@
             <div class="col-md-3">
               <%= f.label :パブリック %>
             </div>
-          <%end%>
-        </div>
+        <%end%>
         <br><br>
         <%= f.label :ChannelName%>
         <%= f.text_field :channel_name,value: @channel.channel_name, class:'form-control'%>
