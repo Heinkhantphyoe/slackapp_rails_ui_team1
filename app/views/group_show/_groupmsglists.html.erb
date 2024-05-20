@@ -21,7 +21,7 @@
       </h2>
     </div>
     <div class="style1" style="padding-top: 80px">
-            <%= link_to "Load Mode",  "/welcome" , class:'fa fa-refresh', style: 'word-spacing: -0.63em;'%>
+            <%= link_to "Load Mode",  "/welcome" , class:'fa fa-refresh fa-spin', style: 'word-spacing: -0.63em;'%>
     </div>
     <% @m_channel["retrieveGroupMessage"]["t_group_message_dates"].each do |t_group_message_date| %>
       <% if @m_channel["retrieveGroupMessage"]["t_group_message_datesize"].include? t_group_message_date["created_date"].to_s %>
@@ -43,7 +43,7 @@
               <% end %>
 
               <% if  @home["m_user"]["id"] == t_group_message["m_user_id"] %>
-                <%= link_to "",  delete_groupmsg_path(:id => t_group_message["id"]), class:'fa fa-delete left-margin'%>
+                <%= link_to "",  delete_groupmsg_path(:id => t_group_message["id"]), class:'fa fa-trash left-margin'%>
               <% end %>
               <p class="style3"> -->  <%= t_group_message["groupmsg"]%></p>
               <hr>
